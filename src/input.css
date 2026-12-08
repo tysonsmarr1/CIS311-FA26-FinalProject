@@ -9,16 +9,14 @@
   --color-ink-soft: #666;
   --color-line: #ebebeb;
   --color-focus: #4a90e2;
+  --color-white: #ffffff;
 
   --font-heading: 'Asap', sans-serif;
   --font-script: 'Just Another Hand', cursive;
   --font-body: 'Lato', sans-serif;
   --font-quote: 'Open Sans', sans-serif;
 
-  /* --background-image-* tokens become bg-* utilities: this one is bg-hero.
-     The gradient layer is the fallback under the photo (purple, then white
-     where the wave ends) and hides any sub-pixel gap along the bottom edge.
-     The path is relative to the BUILT file, dist/output.css. */
+
   --background-image-hero:
     url('../assets/images/hero-bg.jpg'),
     linear-gradient(var(--color-purple) 70%, var(--color-white) 70%);
@@ -50,4 +48,35 @@
   flex: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+
+/* Mobile Menu*/
+
+html:has(#mobile-menu[open]) {
+  overflow: hidden;
+}
+
+#mobile-menu {
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+
+}
+
+#mobile-menu[open] {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+#mobile-menu::backdrop {
+  background: var(--color-purple);
+}
+
+#mobile-menu .submenu-chevron {
+  transition: transform 0.3s ease;
+}
+
+#mobile-menu .mobile-submenu-toggle[aria-expanded="true"] .submenu-chevron {
+  transform: rotate(90deg);
 }
